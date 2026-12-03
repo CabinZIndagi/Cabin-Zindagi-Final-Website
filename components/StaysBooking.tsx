@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { stays, AREAS, POPULAR_TAGS, type StayAmenity } from "@/data/stays";
+import { StayGallery } from "@/components/StayGallery";
 
 /**
  * Driver-facing directory of parking / dhaba rest-stops. Layout and search
  * features are modelled on Brevistay (a search header + a filter sidebar + a
- * list of location cards), restyled into the Cabin Zindagi brand. Only one
- * location is live today (Taloja); all filtering runs client-side over
- * `data/stays.ts`.
+ * list of location cards), restyled into the Cabin Zindagi brand. All filtering
+ * runs client-side over `data/stays.ts`.
  */
 
 const AMENITY: Record<StayAmenity, { icon: string; label: string }> = {
@@ -230,15 +230,14 @@ export function StaysBooking() {
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   className="grid overflow-hidden rounded-3xl border border-black/10 md:grid-cols-[300px_1fr] dark:border-white/15"
                 >
-                  {/* Live map preview of the actual location */}
-                  <div className="relative min-h-[220px] bg-black/5 dark:bg-white/5">
-                    <iframe
-                      title={`Map — ${s.name}`}
-                      src={`https://maps.google.com/maps?q=${s.lat},${s.lng}&z=15&output=embed`}
-                      className="absolute inset-0 h-full w-full border-0"
-                      loading="lazy"
-                    />
-                  </div>
+                  {/* Owner photos when we have them, otherwise the live map */}
+                  <StayGallery
+                    name={s.name}
+                    lat={s.lat}
+                    lng={s.lng}
+                    photos={s.photos}
+                    photoCredit={s.photoCredit}
+                  />
 
                   <div className="flex flex-col p-6">
                     <div className="flex items-center gap-2">
